@@ -306,6 +306,8 @@ void OgcEmulatorVideo::presentFrame(const uint8_t *buffer, size_t pitch)
             --rows;
         logicalH = vbHeight * rows * rowUnits;
         logicalW = vbWidth * rows * rowUnits / (0.75f * tvAspect);
+        if (EmuSettings.videoFixedFit) // (Fit Width: narrower pixels, the rows stay whole)
+            logicalW = std::min(logicalW, 640.0f * VIDEO_FIXED_FIT_WIDTH);
     } else {
         const float maxStretch = EmuSettings.videoAspectRatioCorrection == SCALING_STRETCH_TO_FIT
             ? 1.6f

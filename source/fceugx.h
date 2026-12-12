@@ -96,6 +96,7 @@ enum {
 };
 
 #define VIDEO_FIXED_RATIO_MAX 2 // (3x of 224 rows won't fit any output mode)
+#define VIDEO_FIXED_FIT_WIDTH 0.9f // (the title-safe width most CRTs show whole)
 
 enum {
 	VIDEOMODE_AUTO = 0,
@@ -158,6 +159,7 @@ struct SEmuSettings
 	int		videoMode;
 	int		videoAspectRatioCorrection;
 	int		videoFixedRatio; // 0 off, else rows per Virtual Boy row
+	bool	videoFixedFit; // Fixed Pixel Ratio's Fit Width: narrower pixels, to a CRT's safe width
 	bool	videoBilinearFilter;
 	float	videoZoomHor;
 	float	videoZoomVert;

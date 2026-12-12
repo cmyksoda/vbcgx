@@ -15,6 +15,7 @@
 #include <new>
 
 #ifdef HW_RVL
+#include <ogc/conf.h>
 #include <ogc/ios.h>
 #endif
 
@@ -3270,10 +3271,13 @@ static int MenuVBOptions(bool colors)
     };
 #ifdef __WIIU__
     auto is240p = []() { return false; }; // (the Wii's mode, from a shared settings.xml, doesn't apply here)
+    auto canFitWidth = []() { return false; }; // (its whole-pixel picture always fits)
 #else
     auto is240p = []() {
         return EmuSettings.videoMode == VIDEOMODE_ORIGINAL_240P || EmuSettings.videoMode == VIDEOMODE_240P_PAL;
     };
+    // (on a 16:9 TV a Fixed Pixel Ratio picture already fits the width)
+    auto canFitWidth = []() { return CONF_GetAspectRatio() != CONF_ASPECT_16_9; };
 #endif
     if (colors)
         layoutColorRows();
@@ -3370,9 +3374,14 @@ static int MenuVBOptions(bool colors)
                 case 3:
                     ScreenZoomWindow();
                     break;
-                case 4:
-                    EmuSettings.videoFixedRatio =
-                        (EmuSettings.videoFixedRatio + 1) % ((is240p() ? 1 : VIDEO_FIXED_RATIO_MAX) + 1);
+                case 4: // Disabled, 1x, 1x Fit Width, 2x, 2x Fit Width
+                    if (EmuSettings.videoFixedRatio && !EmuSettings.videoFixedFit && canFitWidth()) {
+                        EmuSettings.videoFixedFit = true;
+                    } else {
+                        EmuSettings.videoFixedFit = false;
+                        EmuSettings.videoFixedRatio =
+                            (EmuSettings.videoFixedRatio + 1) % ((is240p() ? 1 : VIDEO_FIXED_RATIO_MAX) + 1);
+                    }
                     break;
                 case 5:
                     ScreenPositionWindow();
@@ -3425,7 +3434,8 @@ static int MenuVBOptions(bool colors)
                 snprintf(options.value[3], 100, "%.0f%%, %.0f%%", EmuSettings.videoZoomHor * 100,
                          EmuSettings.videoZoomVert * 100);
                 if (EmuSettings.videoFixedRatio)
-                    snprintf(options.value[4], 100, "%dx", EmuSettings.videoFixedRatio);
+                    snprintf(options.value[4], 100, "%dx%s", EmuSettings.videoFixedRatio,
+                             EmuSettings.videoFixedFit && canFitWidth() ? ", Fit Width" : "");
                 else
                     snprintf(options.value[4], 100, "Disabled");
                 snprintf(options.value[5], 100, "%d, %d", EmuSettings.videoXshift, EmuSettings.videoYshift);

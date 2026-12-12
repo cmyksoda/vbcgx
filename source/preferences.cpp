@@ -165,6 +165,7 @@ preparePrefsData ()
 	createXMLSetting("videoMode", "Output Mode", toStr(EmuSettings.videoMode));
 	createXMLSetting("videoScaling", "Aspect Ratio Correction", toStr(EmuSettings.videoAspectRatioCorrection));
 	createXMLSetting("videoFixedRatio", "Fixed Pixel Ratio", toStr(EmuSettings.videoFixedRatio));
+	createXMLSetting("videoFixedFit", "Fixed Pixel Ratio Fit Width", BtoStr(EmuSettings.videoFixedFit));
 	createXMLSetting("currentPalette", "Palette", toStr(EmuSettings.currentPalette));
     createXMLSetting("colorPacks", "Color Packs", BtoStr(EmuSettings.colorPacks));
     createXMLSetting("tint", "tint", toStr(EmuSettings.tint));
@@ -330,6 +331,7 @@ decodePrefsData ()
 	loadXMLSetting(&EmuSettings.videoMode, "videoMode");
 	loadXMLSetting(&EmuSettings.videoAspectRatioCorrection, "videoScaling");
 	loadXMLSetting(&EmuSettings.videoFixedRatio, "videoFixedRatio");
+	loadXMLSetting(&EmuSettings.videoFixedFit, "videoFixedFit");
 	loadXMLSetting(&EmuSettings.currentPalette, "currentPalette");
     loadXMLSetting(&EmuSettings.colorPacks, "colorPacks");
     loadXMLSetting(&EmuSettings.tint, "tint");
@@ -499,6 +501,7 @@ void DefaultSettings()
 	// (a 16:9 TV is told from the system setting when drawing)
 	EmuSettings.videoAspectRatioCorrection = SCALING_MAINTAIN_ASPECT;
 	EmuSettings.videoFixedRatio = 0;
+	EmuSettings.videoFixedFit = false;
 
 	EmuSettings.colorMode = EmuSettings.gradient = EmuSettings.tint = 0;
 	EmuSettings.tintCustom = 0;
