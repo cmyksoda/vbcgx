@@ -15,7 +15,7 @@ VBoy Color GX is a Wii and Wii U port of [VBoy Color](https://github.com/yuk27/V
   - Full speed: Galactic Pinball, Nester's Funky Bowling, Panic Bomber, Red Alarm, and Vertical Force.
 - **A Wii U version:** `vbcgx-wiiu.wuhb` runs on the Wii U itself under [Aroma](https://aroma.foryour.cafe/), with the GamePad and touch on its screen. On it, all 26 games run at full speed, with room to spare. Its own numbers are on the [Speed Benchmark](https://cmyksoda.cc/vbcgx/bench)'s Wii U tab.
 - **Lots of color options:** each game's own color pack, automatic colors, multicolor palettes, gradients, and tints (presets or your own).
-- **240p** for crisp pixels on CRT televisions, plus 480p and 480i.
+- **240p** for crisp pixels on CRT televisions, plus 480p and 480i. With Fixed Pixel Ratio set to "1x, Fit Width", each row gets its own scanline and the whole picture fits on a 4:3 CRT.
 - **Save states, screenshots, and cover art** through the GX frontend.
 - **WiiFlow Lite plugin** for starting games straight from WiiFlow.
 - **Controllers:** Wii Remote + Nunchuk, Classic Controller, Wii U Pro Controller, GameCube controller, and the Wii U GamePad.
